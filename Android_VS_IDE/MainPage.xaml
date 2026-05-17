@@ -1,0 +1,73 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Android_VS_IDE.MainPage"
+    Title="Python IDE">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Header -->
+        <Label
+            Grid.Row="0"
+            Text="Python Mobile IDE"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            Margin="10"/>
+
+        <!-- Toolbar -->
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="10"
+            Padding="10">
+
+            <Button
+                Text="New"
+                Command="{Binding NewCommand}" />
+
+            <!--<Button
+                Text="Open"
+                Command="{Binding OpenCommand}" />-->
+
+            <Button
+                Text="Open"
+                Clicked="OnOpenClicked"/>
+            
+            <!--<Button
+                Text="Save"
+                Command="{Binding SaveCommand}" />-->
+
+            <Button
+                Text="Save"
+                Clicked="OnSaveClicked"/>
+
+            <Button
+                Text="Set"
+                Command="{Binding SetEditorCommand}" />
+
+            <Button
+                Text="Get"
+                Command="{Binding GetEditorCommand}" />
+        </HorizontalStackLayout>
+
+        <!-- Editor Placeholder -->
+        <Border
+            Grid.Row="2"
+            Margin="10"
+            Stroke="Gray">
+
+            <WebView x:Name="EditorWebView"/>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border
+            Grid.Row="3"
+            Stroke="Gray"
+            Padding="8">
+
+            <Label
+                Text="{Binding StatusText}" />
+        </Border>
+
+    </Grid>
+</ContentPage>
